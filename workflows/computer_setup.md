@@ -34,9 +34,9 @@ Follow the corresponding guide below, based on your operating system. **Only com
 
 Open VSCode, and make sure to connect to WSL if you're on Windows. Then open a new terminal by clicking ```Terminal``` then ```New Terminal```. In the new terminal run the following commands based on your operating system.
 
-- **Windows:** ```sudo apt update && sudo apt install cmake libgtest-dev```.
-- **Mac OS:** ```brew install cmake googletest```.
-- **Linux:** ```sudo apt update && sudo apt install cmake libgtest-dev```.
+- **Windows:** ```sudo apt update && sudo apt install cmake```.
+- **Mac OS:** ```brew install cmake```.
+- **Linux:** ```sudo apt update && sudo apt install cmake```.
 
 Finally install two more VSCode extensions by searching in the extensions bar. 
 
