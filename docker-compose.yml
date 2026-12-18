@@ -6,9 +6,5 @@ services:
       - "35730:35730" # livereload websocket
     volumes:
       - .:/srv/jekyll
-      - bundle_data:/usr/local/bundle
     environment:
       - JEKYLL_ENV=development
-
-volumes:
-  bundle_data:
