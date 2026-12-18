@@ -10,6 +10,12 @@ nav_order: 2
 Project 1 Activity
 {: .fs-6 .fw-300 }
 
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Instructions
 
 In this activity you will implement bang-bang control and p-control and then use them to control the robot in one direction. You'll use these feedback controllers across many parts of projects 1 and 2. First implement the feedback controllers such that they pass the unit tests. Then implement follow me 1D. Complete the following:

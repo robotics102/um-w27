@@ -10,6 +10,12 @@ nav_order: 4
 Project 1 Activity
 {: .fs-6 .fw-300 }
 
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Instructions
 
 In this activity you will implement two functions for finding the minimum value in a vector. The first will be a basic implementation and the second will ignore values of zero so that it can be used with the Lidar, which returns values of zero on bad readings. You will then implement follow me 2D by repeatedly finding the minimum value of the current Lidar scan, and then applying either bang-bang control or p-control to maintain a setpoint distance from the obstacle in the direction of the shortest Lidar scan. Complete the following:
