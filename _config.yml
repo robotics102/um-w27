@@ -37,3 +37,9 @@ callouts:
   warning:
     title: Warning
     color: red
+  todo:
+    title: To Do
+    color: yellow
+  hint:
+    title: Hint
+    color: grey-dk
