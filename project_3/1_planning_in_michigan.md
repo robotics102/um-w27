@@ -20,8 +20,8 @@ nav_order: 1
 In this checkpoint you will find a path using the Breadth First Search algorithm on a map. You will plan in one of these maps, which is customized based on where you are taking the course:
 
 <div markdown=1 style="text-align: center;">
-![DC Metro Map](/assets/images/p3/dc_metro_map.jpg){:style="max-width:400px;"}
-![Michigan Map](/assets/images/p3/michigan.png){:style="max-width:400px;"}
+![DC Metro Map]({{ '/assets/images/p3/dc_metro_map.jpg' | relative_url }}){:style="max-width:400px;"}
+![Michigan Map]({{ '/assets/images/p3/michigan.png' | relative_url }}){:style="max-width:400px;"}
 </div>
 
 Complete the following:

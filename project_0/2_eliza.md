@@ -31,42 +31,42 @@ You'll need to output on stdout and take input on stdin.
 This program should form a conversation between Eliza and the user. The user can respond however they like, but will only be able to enter one line at a time. Eliza will respond in a very formulaic way. Let's hope you can find a better therapist if you need one. Feel free to choose exactly how your Eliza will respond. The only requirements are that Eliza's output should expect exactly three responses from the user and the first two user responses should be included exactly in the output from Eliza. An example Eliza sequence might proceed as follows:
 
 Eliza:
-```
+```text
 Hello, I am Eliza. I'll be your therapist today.
 Tell me, what is your name?
 
 ```
 
 User:
-```
+```text
 <response number 1>
 ```
 
 Eliza:
-```
+```text
 Nice to meet you, <response number 1>, how can I help you today?
 What is bothering you?
 
 ```
 
 User:
-```
+```text
 <response number 2>
 ```
 
 Eliza:
-```
+```text
 "<response number 2>"? Please tell me more. How does that make you feel?
 
 ```
 
 User:
-```
+```text
 <response number 3>
 ```
 
 Eliza:
-```
+```text
 Intresting intreseting........ well would you look at the time I am afriad we will have to end the session here.
 Have a good rest of your day, <response number 1>, I hope to see you again soon!
 
@@ -74,7 +74,7 @@ Have a good rest of your day, <response number 1>, I hope to see you again soon!
 
 Here's an example conversation with this Eliza from one of the original developers of the course. This is how the input and output would look together in the terminal window:
 
-```
+```text
 Hello, I am Eliza. I'll be your therapist today.
 Tell me, what is your name?
 Jana Pavlasek

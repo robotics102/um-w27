@@ -41,7 +41,7 @@ In general, when writing C or C++, functions will be defined and documented in a
 
 In this course we'll occaisonally give you function definitions with documentation and ask you to implement them. You'll be graded (via testing) on whether your functions deliver the specified behavior. For now we'll take a look at the documentation together, but we'll do so with the hope that in future projects and future experiences beyond this course you'll be able to understand intended behavior by reading documentation on your own. Let's have a look in ```include/pocket_calculator/common/utils.h```:
 
-```
+```cpp
 /**
  * Adds two numbers and returns their sum.
  * @param  operand1 The first number to be added.
@@ -52,7 +52,7 @@ float addTwoNumbers(float operand1, float operand2);
 ```
 This is a function for performing addition. The comment is the function documentation and the line at the bottom is the function definition. The first line in the documentation is called the brief. It tells you what the function *does*. Sometimes it'll be marked ```@brief``` if there is a more long-winded description also in the documentation. Lines starting with ```@param``` describe the purpose of parameters in the function definition. Lines starting with ```@return``` tell you what the function returns. The function definition describes information like function name, return type, and parameter type. See how reading the documentation tells you what the function should do? The tests will test this expected behavior. Let's look at another function in this file.
 
-```
+```cpp
 /**
  * Multiplies two numbers and stores the result in the third argument.
  * @param  operand1 The first number to be multipled.
@@ -64,7 +64,7 @@ void multiplyTwoNumbers(float operand1, float operand2, float &product);
 
 This mostly looks the same as ```addTwoNumbers()```. The difference is that this function doesn't have any return values and there is no ```@return``` tag. However, the last parameter is passed by reference and intended to capture output of the function. This behavior can be described with the ```@param[out]``` tag, which tells the user the variable is only used to capture input. The input value of these parameters don't affect the function's behavior. If the variable's input value is used inside the function and the variable is also used to capture output it can be marked ```@param[in, out]```. The ```@param[in]``` case is the default, so the ```[in]``` is usually omitted. Let's take a look at another function that makes use of these cases.
 
-```
+```cpp
 /**
  * Prompts the user to input an operator, stores the operator, and checks for errors with the operator.
  * @param[out]  output_stream The stream on which to prompt the user.
@@ -88,29 +88,29 @@ This checkpoint also assumes a potentially adversarial user. The user may enter 
 The program must always begin with the following two output, two input sequence:
 
 Program:
-```
+```text
 Please type a number and press enter: 
 ```
 
 User:
-```
+```text
 <response for number>
 ```
 
 Program:
-```
+```text
 Please type a math operator (one of: + - * / or q to quit): 
 ```
 
 User:
-```
+```text
 <response for operator>
 ```
 
 The value in ```<response for number>``` should be stored for use in future computation. If ```<response for operator>``` is not a valid operator, the program should output ```Error: specified operation (<response for operator>) not recognized``` on stderr and then output the same prompt again on stdout. If the operator is ```q``` the program should output 
 
 Program:
-```
+```text
 Calculator: quitting now
 
 ``` 
@@ -118,19 +118,19 @@ Calculator: quitting now
 on stdout and return 0. If the operator is valid and not ```q``` the program should prompt the user for another number, as below.
 
 Program:
-```
+```text
 Please type a number and press enter: 
 ```
 
 User:
-```
+```text
 <response for another number>
 ```
 
 Just as before, the value in ```<response for another number>``` should be stored for use in future computation. **The program should always behave this way when giving the number prompt**. Next the program should compute the specified computation. If this requires dividing by zero, the program should output 
 
 Program:
-```
+```text
 Error: Divide by zero attempted!!!
 
 ```
@@ -138,25 +138,25 @@ Error: Divide by zero attempted!!!
 on stderr and return -1. For any other computation, the program should output the result and then immediately prompt for another operator from the user:
 
 Program:
-```
+```text
 <response for number> <response for operator> <response for another number> = RESULT_OF_THE_OPERATION
 Please type a math operator (one of: + - * / or q to quit):
 ```
 
 User:
-```
+```text
 <response for another operator>
 ```
 
 Just as before, if ```<response for another operator>``` is not a valid operator, the program should output ```Error: specified operation (<response for another operator>) not recognized``` on stderr and then output the same prompt again on stdout. If the operator is ```q``` the program should output the quitting message and return 0. If the operator is valid and not ```q```, the program should repeat the cycle above, beginning with prompting for another number. **The program should always behave this way when giving the operator prompt**.
 
 Program:
-```
+```text
 Please type a number and press enter: 
 ```
 
 User
-```
+```text
 <response for an other another number>
 ```
 
@@ -167,7 +167,7 @@ User
 All of that logic can get confusing, so here a two possible calculator program runs as they would appear in the terminal:
 
 **Example scenario 1:**
-```
+```text
 Please type a number and press enter: 12
 Please type a math operator (one of: + - * / or q to quit): /
 Please type a number and press enter: 2
@@ -190,7 +190,7 @@ Calculator: quitting now
 ```
 
 **Example scenario 2:**
-```
+```text
 Please type a number and press enter: 30
 Please type a math operator (one of: + - * / or q to quit): /
 Please type a number and press enter: 15

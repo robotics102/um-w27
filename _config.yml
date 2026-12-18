@@ -2,8 +2,14 @@ title: ROB 102 @ UM WN27
 description: University of Michigan offering of Robotics 102 in Winter 2027
 theme: just-the-docs
 
-url: https://robotics102.org/um-w27
-baseurl: '' # the subpath of your site, e.g. /blog
+url: https://robotics102.org
+# The deploy workflow sets the subpath (/um-w27) at build time; leave this empty.
+baseurl: ''
+
+# Docker files for the local preview (see README.md); not part of the website.
+exclude:
+  - Dockerfile
+  - docker-compose.yml
 
 favicon_ico: "/assets/images/icon.png"
 
@@ -44,7 +50,7 @@ callouts:
     title: Hint
     color: grey-dk
 
-# Report every Sass warning instead of dropping repeats, so _scripts/sass_warnings.rb can check
+# Report every Sass warning instead of dropping repeats, so _scripts/build_checks.rb can check
 # that none come from this site's own files (see README.md).
 sass:
   verbose: true

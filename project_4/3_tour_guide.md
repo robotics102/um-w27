@@ -19,7 +19,7 @@ Once you have trained a machine learning algorithm to recognize digits, you will
 
 The instructors will provide a list of digits and their corresponding waypoints. Not all digits will be represented. Here is an example waypoint course configuration, where the digit of interest is followed by a waypoint, in format [x, y, theta] (positions are in meters and angles are in radians):
 
-```
+```text
 0: [0, 0, 0]
 3: [3, 2, -PI / 2]
 5: [2, 0, PI / 2]
@@ -27,7 +27,7 @@ The instructors will provide a list of digits and their corresponding waypoints.
 ```
 
 This configuration corresponds to the following map:
-![Map_Ouput](https://robotics102.org/um-f25/assets/images/p4/maze_ex.jpg){:style="width:800px;" .centered .rd-corners}
+![Map_Ouput]({{ '/assets/images/p4/maze_ex.jpg' | relative_url }}){:style="width:800px;" .centered}
 
 
 The waypoints are labelled in blue circles, and correspond to the waypoints given in the course configuration. On the wall facing the given configuration, there will be a handwritten digit (as shown in the image). The digit tells the robot which waypoint to visit next. All waypoints in the configuration will have a handwritten digit at the corresponding map location.
@@ -61,7 +61,7 @@ A number of helper functions have been created for you. You must follow the step
 
 **Robot Functions:** The Robot helper allows you to drive the robot, plan to and execute a path, and turn to a goal. Use this functionality as follows:
 
-```
+```python
 robot = MBot()  # This initializes communication with your robot.
 plan_to_pose(x, y, robot)    # Use this to drive to a goal location.
 turn_to_theta(theta, robot)  # Use this to turn to a goal angle.
@@ -69,7 +69,7 @@ turn_to_theta(theta, robot)  # Use this to turn to a goal angle.
 
 **Camera Functions**: The camera helper looks for Post-It notes in the camera image, and returns a cropped and scaled image which is the correct size to pass through your classification algorithm. To use it, do:
 
-```
+```python
 ch = CameraHandler()  # This variable is defined for you in the template.
 frame = ch.get_processed_image()   # Get the image of a digit from the camera.
 ```
@@ -78,7 +78,7 @@ If a digit is not detected in the frame, it will return `None`. You should handl
 
 To perform prediction on the frame using your model, do:
 
-```
+```python
 y_pred = model.predict([frame])[0]
 ```
 

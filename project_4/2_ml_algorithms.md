@@ -20,4 +20,4 @@ We will use the SciKit Learn implementations for each of these. Your job will be
 
 Open the notebook `Machine Learning with SciKit Learn.ipynb` using the Google Drive link provided, and save a copy in your Drive. The text in the notebook guides you through each task. Places where you need to write code are noted in the comments, with the label `TODO`. Please read through the notebook carefully to make sure you do not miss any important instructions.
 
-The end of this notebook contains a cell which allows you to aave your favorite classification algorithm to a file. You should run it, then download the file for [Part 3](https://robotics102.org/um-f25/project_4/3_tour_guide.html). With your partner, select the best algorithm from both of your notebooks to use.
+The end of this notebook contains a cell which allows you to aave your favorite classification algorithm to a file. You should run it, then download the file for [Part 3]({{ '/project_4/3_tour_guide.html' | relative_url }}). With your partner, select the best algorithm from both of your notebooks to use.

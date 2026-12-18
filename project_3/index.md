@@ -26,16 +26,16 @@ This project will be completed in teams of up to 3! You will not need a robot un
 
 ## Getting Your Code
 
-To get your starter code download the files by clicking [here](https://robotics102.org/um-w27/assets/template_code/p3_path_planning_template.zip) and extracting them, or by running the commands below in your terminal. 
+To get your starter code download the files by clicking [here]({{ '/assets/template_code/p3_path_planning_template.zip' | relative_url }}) and extracting them, or by running the commands below in your terminal. 
 
 * Navigate to a directory that is not already a git repository using ```cd```. If running ```git status``` outputs ```fatal: ...``` you're not in a git repository.
-* Download the files from the website ```wget https://robotics102.org/um-w27/assets/template_code/p3_path_planning_template.zip```.
+* Download the files from the website ```wget {{ '/assets/template_code/p3_path_planning_template.zip' | absolute_url }}```.
 * Unzip the files ```unzip p3_path_planning_template.zip```.
 * Delete the zip archive ```rm p3_path_planning_template.zip```. 
 
 ## Setting Up Your Repository
 
-To be able to easily transfer your code between your laptop and your robot, you'll want to create a remote repository on GitHub, create a local git repository in the folder you just downloaded, make an initial commit in your local repository, and push the commit to your remote repository. Follow the [Setting Up a Repository](https://robotics102.org/um-w27/workflows/setting_up_repo.html) guide to complete these steps. 
+To be able to easily transfer your code between your laptop and your robot, you'll want to create a remote repository on GitHub, create a local git repository in the folder you just downloaded, make an initial commit in your local repository, and push the commit to your remote repository. Follow the [Setting Up a Repository]({{ '/workflows/setting_up_repo.html' | relative_url }}) guide to complete these steps. 
 
 You can refer back to the [Git Tutorial](https://hellorob.org/tutorials/git) on HelloRob to refresh on general Git and GitHub usage. 
 

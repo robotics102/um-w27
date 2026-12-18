@@ -1,19 +1,22 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Runs a Jekyll command and summarizes the Sass warnings it prints.
+# Runs a Jekyll command, summarizes the Sass warnings it prints, and checks pages after each build.
 #
-#   ruby _scripts/sass_warnings.rb bundle exec jekyll serve ...
-#   ruby _scripts/sass_warnings.rb bundle exec jekyll build
+#   ruby _scripts/build_checks.rb bundle exec jekyll serve ...
+#   ruby _scripts/build_checks.rb bundle exec jekyll build
 #
 # - Warnings from the just-the-docs theme are counted and collapsed into one summary line per build.
 #   The theme still uses deprecated Sass that this site can't change (see README.md).
 #   Set SHOW_THEME_WARNINGS=1 to print them in full. On GitHub Actions, re-running a job with
 #   "Enable debug logging" (which sets RUNNER_DEBUG=1) does the same.
 # - Warnings from this site's own files (and Jekyll build warnings) are always printed in full.
-# - Locally this never fails because of warnings: it exits with Jekyll's own exit status.
-# - On GitHub Actions (GITHUB_ACTIONS=true) it fails if this site's own code caused any warning,
-#   and adds annotations and a run summary.
+# - After each build, _scripts/page_check.rb checks the pages against formatting_guide.md
+#   (links, images, code block languages).
+# - Locally this never fails because of warnings or page problems: it exits with Jekyll's own exit status.
+# - On GitHub Actions (GITHUB_ACTIONS=true) it fails if this site's own code caused any warning or
+#   page problem, and adds annotations and a run summary. Page warnings (things a staff file should
+#   have but doesn't need) are annotated but never fail it.
 #
 # Sass only reports every warning when `sass: verbose: true` is set in _config.yml; otherwise it
 # drops repeats, which could hide a warning from this site's files.
@@ -21,6 +24,7 @@
 # Uses only the Ruby standard library, so it runs anywhere Jekyll runs.
 
 require "pty"
+require_relative "page_check"
 
 ANSI = /\e\[[\d;]*m/.freeze
 # Dart Sass prints "DEPRECATION WARNING [import]:"; through Jekyll it reads "Deprecation Warning [import]:".
@@ -39,7 +43,7 @@ SHOW_THEME = ENV["SHOW_THEME_WARNINGS"] == "1" || ENV["RUNNER_DEBUG"] == "1"
 
 # Tracks warnings in Jekyll's output, line by line.
 class WarningFilter
-  attr_reader :site_total, :jekyll_total, :theme_total
+  attr_reader :site_total, :jekyll_total, :theme_total, :page_total, :page_warning_total
 
   def initialize
     @block = nil         # lines of the Sass warning being read
@@ -47,9 +51,13 @@ class WarningFilter
     @theme = 0           # counts for the current build
     @site = []
     @jekyll = []
+    @pages = 0
+    @page_warnings = 0
     @site_total = 0      # counts for the whole run
     @jekyll_total = 0
     @theme_total = 0
+    @page_total = 0
+    @page_warning_total = 0
   end
 
   def handle(raw)
@@ -79,7 +87,10 @@ class WarningFilter
       @jekyll << plain.strip
       annotate("error", "Jekyll warning", plain.strip)
     end
-    summarize if plain =~ BUILD_DONE
+    return unless plain =~ BUILD_DONE
+
+    check_pages
+    summarize
   end
 
   def finish
@@ -112,18 +123,39 @@ class WarningFilter
     end
   end
 
+  # Runs after a build finishes, when _site/ is up to date.
+  def check_pages
+    warnings, errors = PageCheck.run.partition(&:warning?)
+    errors.each do |p|
+      puts "  Page problem: #{p}"
+      annotate("error", "Page problem", p.message, file: p.file, line: p.line, col: p.col)
+    end
+    warnings.each do |p|
+      puts "  Page warning: #{p}"
+      annotate("warning", "Page warning", p.message, file: p.file, line: p.line, col: p.col)
+    end
+    @pages = errors.size
+    @page_warnings = warnings.size
+  end
+
   def summarize
     parts = ["#{@theme} from the just-the-docs theme#{SHOW_THEME ? '' : ' (hidden)'}",
              "#{@site.size} from this site"]
     parts << "#{@jekyll.size} Jekyll build warning#{@jekyll.size == 1 ? '' : 's'}" if @jekyll.any?
+    parts << "#{@pages} page problem#{@pages == 1 ? '' : 's'}" if @pages.positive?
+    parts << "#{@page_warnings} page warning#{@page_warnings == 1 ? '' : 's'} (not blocking)" if @page_warnings.positive?
     puts "  Warning summary: #{parts.join(', ')}."
-    if (@site.any? || @jekyll.any?) && !ON_GITHUB
-      puts "  The warnings from this site are shown above. Builds on GitHub fail until they're fixed."
+    if (@site.any? || @jekyll.any? || @pages.positive?) && !ON_GITHUB
+      puts "  The problems from this site are shown above. Builds on GitHub fail until they're fixed."
     end
 
     @theme_total += @theme
     @site_total += @site.size
     @jekyll_total += @jekyll.size
+    @page_total += @pages
+    @page_warning_total += @page_warnings
+    @pages = 0
+    @page_warnings = 0
     @theme = 0
     @site = []
     @jekyll = []
@@ -143,7 +175,7 @@ class WarningFilter
   end
 end
 
-abort "usage: ruby _scripts/sass_warnings.rb <command> [args...]" if ARGV.empty?
+abort "usage: ruby _scripts/build_checks.rb <command> [args...]" if ARGV.empty?
 
 $stdout.sync = true
 filter = WarningFilter.new
@@ -172,16 +204,18 @@ exit_code = status.exitstatus || 1
 if ON_GITHUB
   if (summary_path = ENV["GITHUB_STEP_SUMMARY"])
     File.open(summary_path, "a") do |f|
-      f.puts "### Build warnings"
+      f.puts "### Build checks"
       f.puts "- Sass warnings from this site: #{filter.site_total}"
       f.puts "- Jekyll build warnings: #{filter.jekyll_total}"
+      f.puts "- Page problems (formatting guide): #{filter.page_total}"
+      f.puts "- Page warnings (not blocking): #{filter.page_warning_total}"
       f.puts "- Sass warnings from the just-the-docs theme (not blocking): #{filter.theme_total}"
     end
   end
   puts "::notice title=Theme Sass warnings::#{filter.theme_total} deprecation warnings from the " \
        "just-the-docs theme (not blocking)."
-  if exit_code.zero? && (filter.site_total.positive? || filter.jekyll_total.positive?)
-    puts "This site's own code caused warnings (see above). Fix them to pass this check."
+  if exit_code.zero? && [filter.site_total, filter.jekyll_total, filter.page_total].any?(&:positive?)
+    puts "This site's own code caused warnings or page problems (see above). Fix them to pass this check."
     exit_code = 1
   end
 end

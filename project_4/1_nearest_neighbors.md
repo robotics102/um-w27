@@ -12,7 +12,7 @@ Project 4
 
 In Part 1 of this project, you will implement a Nearest Neighbor classifier. The nearest neighbor algorithm takes a test image and finds the closest train image, which we call the image's nearest neighbor. Then, it assigns the test image the same label as its nearest neighbor. Here is an example of some MNIST images and their nearest neighbors:
 
-![Nearest_Neighbor_Outputs](https://robotics102.org/um-f25/assets/images/p4/nearest_neighbor_mnist.png){:style="width:800px;" .centered .rd-corners}
+![Nearest_Neighbor_Outputs]({{ '/assets/images/p4/nearest_neighbor_mnist.png' | relative_url }}){:style="width:800px;" .centered}
 
 Open the notebook `Nearest Neighbors.ipynb` using the Google Drive link provided, and save a copy in your Drive. The notebook is made up of cells, which can be text cells (in Markdown) or code cells (in Python). You can run a cell by pressing the play button in the top left corner of the cell.
 
