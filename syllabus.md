@@ -9,6 +9,9 @@ nav_order: 3
 ROB 102, Winter 2027 at The University of Michigan
 {: .fs-6 .fw-300 }
 
+{: .warning }
+This page is still being revised for the Winter 2027 semester. Some information may be out of date or change before the semester begins.
+
 
 ## Google Docs Syllabus
 

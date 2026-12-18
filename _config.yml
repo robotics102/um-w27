@@ -31,3 +31,9 @@ defaults:
     values:
       layout: staff
       subpath: '/assets/images/staff/'
+
+# Callouts (Just the Docs). Use in a page with `{: .warning }` on the line above a paragraph.
+callouts:
+  warning:
+    title: Warning
+    color: red

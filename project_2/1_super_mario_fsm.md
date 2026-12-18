@@ -9,6 +9,12 @@ nav_order: 1
 {: .no_toc }
 {: .fs-6 .fw-300 }
 
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Instructions
 
 In this checkpoint, you will write a Finite State Machine to transition Mario between states based on events in the game environment. Complete the following:
@@ -42,4 +48,4 @@ Every step taken in Small Mario state should add 0 points. Every step taken in R
 
 All the code for this checkpoint can be tested by running the local unit tests. To test only the functions for this checkpoint run ```ctest -R SuperMario --output-on-failure``` in the ```/build``` directory.
 
-If you want to run the game for yourself you can run the executable ```super_mario```. Just running the executable will generate a random event sequence. If you want to run on one of the test sequences run ```./super_mario ../test/EVENT_FILE_NAME``` where "EVENT_FILE_NAME" is one of the event files in the ```/test``` directory, for example ```no_events.txt``` or ```seq01.txt```.
+If you want to run the game for yourself you can run the executable ```super_mario```. Just running the executable will generate a random event sequence. If you want to run on one of the test sequences run ```./super_mario ../test/data/EVENT_FILE_NAME``` where "EVENT_FILE_NAME" is one of the event files in the ```/test/data``` directory, for example ```no_events.txt``` or ```seq01.txt```.

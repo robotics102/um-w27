@@ -1,6 +1,6 @@
 ---
 name: Justin Boverhof
-role: Instructional Aide
+role: Support Staff
 email: boverhof@umich.edu
 photo: boverhof.jpg
 ---

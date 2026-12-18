@@ -9,6 +9,12 @@ nav_order: 3
 {: .no_toc }
 {: .fs-6 .fw-300 }
 
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Instructions
 
 This is the final checkpoint for the bug navigation project. In this checkpoint you will implement a function for checking whether the straight line path to a goal pose is obstructed. You will then use this function as a transition condition between the two states in the bug navigation state machine. The first state will drive in a straight line to the goal, like you implemented in [Robot Hits the Spot](https://robotics102.org/um-w27/project_2/2_hit_the_spot.html). The second state will wall follow around an obstruction, like you implemented in [Wall Follower](https://robotics102.org/um-w27/project_1/5_wall_follower.html). Complete the following:

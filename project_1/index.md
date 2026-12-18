@@ -11,16 +11,25 @@ has_toc: false
 Project 1
 {: .fs-6 .fw-300 }
 
+{: .warning }
+This project is still being revised for the Winter 2027 semester. Some information may be out of date or change before the project is assigned.
+
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Teams
 
 Project 1 will be done individually, while project 2 will be done in in teams of two! First get team assignments from your instructor. Then follow the instructions for **Getting Your Code** and **Setting Up Your Repository** below. Only one teammate needs to execute these steps. Once your repository is set up the other teammate can simply [clone the repository](https://hellorob.org/tutorials/git#sec_clone).
 
 ## Getting Your Code
 
-Project 1 and project 2 use the same codebase. To get your starter code download the files by clicking [here](https://robotics102.org/um-f24/assets/template_code/p1_and_p2_template.zip) and extracting them, or by running the commands below in your terminal. 
+Project 1 and project 2 use the same codebase. To get your starter code download the files by clicking [here](https://robotics102.org/um-w27/assets/template_code/p1_and_p2_template.zip) and extracting them, or by running the commands below in your terminal. 
 
 * Navigate to a directory that is not already a git repository using ```cd```. If running ```git status``` outputs ```fatal: ...``` you're not in a git repository.
-* Download the files from the website ```wget https://robotics102.org/um-f24/assets/template_code/p1_and_p2_template.zip```.
+* Download the files from the website ```wget https://robotics102.org/um-w27/assets/template_code/p1_and_p2_template.zip```.
 * Unzip the files ```unzip p1_and_p2_template.zip```.
 * Delete the zip archive ```rm p1_and_p2_template.zip```. 
 

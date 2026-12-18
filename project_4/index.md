@@ -11,7 +11,14 @@ has_toc: false
 Project 4
 {: .fs-6 .fw-300 }
 
-**This page is currently being updated to reflect the instructions for Fall 2025. There are items that may not be fully updated yet**
+{: .warning }
+This project is still being revised for the Winter 2027 semester. Some information may be out of date or change before the project is assigned.
+
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
 
 ## Project Description
 

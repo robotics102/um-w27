@@ -10,6 +10,12 @@ nav_order: 1
 Project 1 Activity
 {: .fs-6 .fw-300 }
 
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Instructions
 
 In this activity you will use iteration to drive the robot in a square. Complete the following:
