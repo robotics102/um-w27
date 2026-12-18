@@ -1,11 +1,62 @@
-// External libs.
-@import "../fontawesome/scss/fontawesome.scss";
-@import "../fontawesome/scss/solid.scss";
-@import "../fontawesome/scss/brands.scss";
+// Custom styles for the course site. This file is loaded by the theme after its own styles.
+// Font Awesome is loaded as plain CSS in _includes/head_custom.html, not from here.
+// Everything is kept in this one file: Sass @import is deprecated, and these styles need the
+// theme's variables and classes, which a separate @use module can't see.
 
-// Import styles
-@import 'staff';
-@import 'schedule';
+// ---- Staff cards (home page, _layouts/staff.html) ----
+  .staff-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .staffer-info {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+  }
+
+  .staff-column {
+    width: 100%;
+  }
+
+  .staffer {
+    display: flex;
+    width: 45%;
+    margin: $sp-4;
+
+    .staffer-image {
+      border-radius: 50%;
+      height: 135px;
+      margin-right: $sp-4;
+    }
+
+    p,
+    .staffer-name {
+      margin: $sp-1 !important;
+    }
+
+    .staffer-pronouns {
+      @extend .label, .text-grey-dk-100, .bg-grey-lt-200;
+    }
+
+    .staffer-meta {
+      @extend .text-grey-dk-000;
+    }
+  }
+
+// ---- Tables (column widths; note this applies to every table on the site) ----
+th:first-of-type {
+    width: 10%;
+}
+
+th:nth-of-type(2) {
+    width: 35%;
+}
+
+th:nth-of-type(3) {
+    width: 35%;
+}
 
 // Make the sidebar stick to the side.
 .side-bar {
@@ -21,7 +72,9 @@
 }
 
 // Make main take up whole space.
-.main {
+// Newer theme versions (checked: 0.12.0) set main's margin with `.side-bar + .main`, so this override
+// uses the same selector to keep equal specificity and win (custom styles load last).
+.side-bar + .main {
     @include mq(md) {
       position: relative;
       max-width: $content-width;
@@ -42,103 +95,3 @@
   margin-left: auto;
   margin-right: auto;
 }
-
-/* TODO */
-ul.todo {
-  background: #FFCB0524;
-  border: solid 1px #FFCB05;
-  border-radius: 0.375em;
-  color: #2f3337;
-  list-style: none;
-  margin: 0;
-  padding: 1em 1em 1em 3em; }
-  ul.todo li {
-    text-decoration: none;
-    border-top: solid 1px #FFCB05;
-    margin: 1.2em 0 0 0;
-    padding: 1.2em 1em 0 1em;
-    position: relative; }
-    ul.todo li:before {
-      content: none;
-      -moz-osx-font-smoothing: grayscale;
-      -webkit-font-smoothing: antialiased;
-      display: inline-block;
-      font-style: normal;
-      font-variant: normal;
-      text-rendering: auto;
-      line-height: 1;
-      text-transform: none !important;
-      font-family: 'Font Awesome 5 Free';
-      font-weight: 400; }
-    ul.todo li:before {
-      color: #3d4449;
-      display: inline-block;
-      font-size: 1.5em;
-      height: 1.125em;
-      left: 0;
-      line-height: 1.125em;
-      position: absolute;
-      text-align: center;
-      top: 1em;
-      width: 1.5em; }
-    ul.todo li:first-child {
-      border-top: 0;
-      margin-top: 0;
-      padding-top: 0; }
-      ul.todo li:first-child:before {
-        top: 0; }
-    ul.todo li a {
-      color: inherit; }
-    ul.todo li pre {
-        margin: 0.5em 0;
-      }
-
-/* HINT */
-ul.hint {
-  background: #e6ebed40;
-  border: solid 1px #d2d7d9bf;
-  border-radius: 0.375em;
-  color: #2f3337;
-  list-style: none;
-  margin: 0;
-  padding: 1em 1em 1em 3em; }
-  ul.hint li {
-    text-decoration: none;
-    border-top: solid 1px #d2d7d9bf;
-    margin: 1.2em 0 0 0;
-    padding: 1.2em 1em 0 1em;
-    position: relative; }
-    ul.hint li:before {
-      content: none;
-      -moz-osx-font-smoothing: grayscale;
-      -webkit-font-smoothing: antialiased;
-      display: inline-block;
-      font-style: normal;
-      font-variant: normal;
-      text-rendering: auto;
-      line-height: 1;
-      text-transform: none !important;
-      font-family: 'Font Awesome 5 Free';
-      font-weight: 400; }
-    ul.hint li:before {
-      color: #3d4449;
-      display: inline-block;
-      font-size: 1.5em;
-      height: 1.125em;
-      left: 0;
-      line-height: 1.125em;
-      position: absolute;
-      text-align: center;
-      top: 1em;
-      width: 1.5em; }
-    ul.hint li:first-child {
-      border-top: 0;
-      margin-top: 0;
-      padding-top: 0; }
-      ul.hint li:first-child:before {
-        top: 0; }
-    ul.hint li a {
-      color: inherit; }
-    ul.hint li pre {
-      margin: 0.5em 0;
-    }

@@ -37,3 +37,14 @@ callouts:
   warning:
     title: Warning
     color: red
+  todo:
+    title: To Do
+    color: yellow
+  hint:
+    title: Hint
+    color: grey-dk
+
+# Report every Sass warning instead of dropping repeats, so _scripts/sass_warnings.rb can check
+# that none come from this site's own files (see README.md).
+sass:
+  verbose: true

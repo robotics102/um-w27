@@ -19,4 +19,5 @@ jobs:
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
       - name: Build with Jekyll
-        run: bundle exec jekyll build
+        # Fails if this site's own code causes Sass or Jekyll warnings; the theme's are only counted.
+        run: ruby _scripts/sass_warnings.rb bundle exec jekyll build
