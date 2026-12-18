@@ -32,7 +32,7 @@ The just-the-docs theme still uses Sass features that are deprecated, so every b
 
 - Warnings caused by this site's own files (for example `_sass/custom/custom.scss`) and Jekyll build warnings are always shown in full.
 - Locally they never stop the preview. On GitHub, the CI check fails until they're fixed, with annotations pointing at the file and line.
-- To see the theme's warnings too, run `docker compose run --rm -e SHOW_THEME_WARNINGS=1 --service-ports site`.
+- To see the theme's warnings too, run `docker compose run --rm -e SHOW_THEME_WARNINGS=1 --service-ports site`. On a pull request, open the CI run, choose **Re-run jobs**, and tick **Enable debug logging**.
 - When a just-the-docs update lowers the theme's count, it's worth upgrading.
 - If `docker compose up` still prints all of the theme's warnings, your Docker image is older than this setup: rebuild it with `docker compose up --build`.
 

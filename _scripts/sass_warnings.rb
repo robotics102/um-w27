@@ -8,7 +8,8 @@
 #
 # - Warnings from the just-the-docs theme are counted and collapsed into one summary line per build.
 #   The theme still uses deprecated Sass that this site can't change (see README.md).
-#   Set SHOW_THEME_WARNINGS=1 to print them in full.
+#   Set SHOW_THEME_WARNINGS=1 to print them in full. On GitHub Actions, re-running a job with
+#   "Enable debug logging" (which sets RUNNER_DEBUG=1) does the same.
 # - Warnings from this site's own files (and Jekyll build warnings) are always printed in full.
 # - Locally this never fails because of warnings: it exits with Jekyll's own exit status.
 # - On GitHub Actions (GITHUB_ACTIONS=true) it fails if this site's own code caused any warning,
@@ -34,7 +35,7 @@ JEKYLL_WARNING = /\A\s*(?:Build Warning|Liquid Warning|Deprecation|Conflict):/.f
 BUILD_DONE = /done in \d+(?:\.\d+)? seconds/.freeze
 
 ON_GITHUB = ENV["GITHUB_ACTIONS"] == "true"
-SHOW_THEME = ENV["SHOW_THEME_WARNINGS"] == "1"
+SHOW_THEME = ENV["SHOW_THEME_WARNINGS"] == "1" || ENV["RUNNER_DEBUG"] == "1"
 
 # Tracks warnings in Jekyll's output, line by line.
 class WarningFilter
