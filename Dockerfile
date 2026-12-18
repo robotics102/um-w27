@@ -18,4 +18,5 @@ COPY . .
 
 EXPOSE 4000
 
-CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--livereload", "--livereload-port", "35730", "--force_polling"]
+# _scripts/sass_warnings.rb collapses the theme's Sass warnings into a summary line (see README.md).
+CMD ["ruby", "_scripts/sass_warnings.rb", "bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--livereload", "--livereload-port", "35730", "--force_polling"]
