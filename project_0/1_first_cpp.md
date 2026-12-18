@@ -33,14 +33,14 @@ Congrats in advance for writing your first C++ programs. Don't worry if this see
 
 The hello world program should output: 
 
-```
+```text
 Hello, World!
 
 ```
 
 The go blue program should output:
 
-```
+```text
 When you see someone
 wearing the big block "M"
 say "Go Blue!"
@@ -49,7 +49,7 @@ say "Go Blue!"
 
 The fight song program should output:
 
-```
+```text
 Now for a cheer they are here, triumphant!
 Here they come with banners flying,
 In stalwart step they're nighing,
@@ -83,7 +83,7 @@ Feel free to copy-paste, but you'll need to add some formatting!
 
 ## Testing
 
-All the code for this checkpoint can be tested by running the local unit tests. Make sure to build your code first by following the [instructions here](https://robotics102.org/um-w27/project_0/#building-your-code). Run the following commands in the ```/build``` directory to run the tests for your code. Run ```ctest -R HelloWorld --output-on-failure``` to test Hello World. Run ```ctest -R GoBlue --output-on-failure``` to test Go Blue. Run ```ctest -R FightSong --output-on-failure``` the Fight Song.
+All the code for this checkpoint can be tested by running the local unit tests. Make sure to build your code first by following the [instructions here]({{ '/project_0/#building-your-code' | relative_url }}). Run the following commands in the ```/build``` directory to run the tests for your code. Run ```ctest -R HelloWorld --output-on-failure``` to test Hello World. Run ```ctest -R GoBlue --output-on-failure``` to test Go Blue. Run ```ctest -R FightSong --output-on-failure``` the Fight Song.
 
 If you want to run your code manually and inspect the output (for debugging or just for fun) run one of the following in the ```/build``` directory.
 - Run ```./hello_world``` to run the hello world executable.

@@ -94,7 +94,7 @@ The functions ```findNeighbors()``` and ```breadthFirstSearch()``` can be tested
 
 It is highly encouraged to debug your code by running ```./nav_cli``` in the ```build``` directory. This will ask for an input map file, a start and goal cell, and which algorithm to use. Provide the map as ```../data/MAP_NAME.map``` for one of the given maps in the ```/data``` folder, and ```bfs``` for the algorithm unless you've completed one of the advanced extensions above. The executable will output a ```out.planner``` file with the path you planned. Upload the map and the planner file to the [navigation webapp](https://hellorob.org/nav-app/) to visualize your plan, which is extra helpful for debugging. You can also skip the prompts by passing everything on the command line: ```./nav_cli [map_file] [algorithm] [start_i] [start_j] [goal_i] [goal_j]```, for example ```./nav_cli ../data/maze3.map bfs 50 50 50 28```.
 
-Once you are convinced ```breadthFirstSearch()``` is working, you are ready to test on the robot. Make sure you have followed the [Setting Up a Repository](https://robotics102.org/um-w27/workflows/setting_up_repo.html) guide and have cloned an updated version of your code onto the robot. Next complete the following on your robot.
+Once you are convinced ```breadthFirstSearch()``` is working, you are ready to test on the robot. Make sure you have followed the [Setting Up a Repository]({{ '/workflows/setting_up_repo.html' | relative_url }}) guide and have cloned an updated version of your code onto the robot. Next complete the following on your robot.
 - Navigate to the root directory of your project code with ```cd```.
 - Configure your code with ```cmake -B build -DMBOT=ON```.
 - Build your code with ```cmake --build build```.

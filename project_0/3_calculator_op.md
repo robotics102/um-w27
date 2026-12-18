@@ -31,52 +31,52 @@ Just a reminder that ```std::cin >> my_variable``` will attempt to convert input
 This checkpoint assumes a potentially adversarial user who might not always enter values that directly adhere to the prompts. The user may enter incorrect values for operands, but will not type spaces and will not type more than one character for an operand. The user also always enters numbers correctly. Lucky you! The prompts should run as follows:
 
 Program:
-```
+```text
 Please type a number and press enter: 
 ```
 
 User:
-```
+```text
 <response 1>
 ```
 
 Program:
-```
+```text
 Please type a math operator (one of: + - * or /): 
 ```
 
 User:
-```
+```text
 <response 2>
 ```
 
 Program:
-```
+```text
 Please type another number and press enter: 
 ```
 
 User:
-```
+```text
 <response 3>
 ```
 
 At this point three things can happen depending on what the user entered. If the user has attempted to divide by zero, the program should output the below to stderr and return -1.
 
-```
+```text
 Error: Divide by zero attempted!!!
 
 ```
 
 If the operand is not one of the four options given in the prompt the program should output the below to stderr and return -1.
 
-```
+```text
 Error: specified operation (<response 2>) not recognized.
 
 ```
 
 Otherwise (if the operand is valid and there is no division by zero) the program should output the result of the operation and return 0.
 
-```
+```text
 Here's the result of the operation!
 <response 1> <response 2> <response 3> = RESULT_OF_THE_OPERATION
 
