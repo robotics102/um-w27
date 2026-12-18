@@ -1,11 +1,62 @@
-// External libs.
-@import "../fontawesome/scss/fontawesome.scss";
-@import "../fontawesome/scss/solid.scss";
-@import "../fontawesome/scss/brands.scss";
+// Custom styles for the course site. This file is loaded by the theme after its own styles.
+// Font Awesome is loaded as plain CSS in _includes/head_custom.html, not from here.
+// Everything is kept in this one file: Sass @import is deprecated, and these styles need the
+// theme's variables and classes, which a separate @use module can't see.
 
-// Import styles
-@import 'staff';
-@import 'schedule';
+// ---- Staff cards (home page, _layouts/staff.html) ----
+  .staff-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .staffer-info {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+  }
+
+  .staff-column {
+    width: 100%;
+  }
+
+  .staffer {
+    display: flex;
+    width: 45%;
+    margin: $sp-4;
+
+    .staffer-image {
+      border-radius: 50%;
+      height: 135px;
+      margin-right: $sp-4;
+    }
+
+    p,
+    .staffer-name {
+      margin: $sp-1 !important;
+    }
+
+    .staffer-pronouns {
+      @extend .label, .text-grey-dk-100, .bg-grey-lt-200;
+    }
+
+    .staffer-meta {
+      @extend .text-grey-dk-000;
+    }
+  }
+
+// ---- Tables (column widths; note this applies to every table on the site) ----
+th:first-of-type {
+    width: 10%;
+}
+
+th:nth-of-type(2) {
+    width: 35%;
+}
+
+th:nth-of-type(3) {
+    width: 35%;
+}
 
 // Make the sidebar stick to the side.
 .side-bar {
