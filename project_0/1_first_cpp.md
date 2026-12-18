@@ -10,6 +10,12 @@ nav_order: 1
 Project 0 Activity
 {: .fs-6 .fw-300 }
 
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Instructions
 
 In this activity you will write your firt C++ programs from scratch. Complete the following:

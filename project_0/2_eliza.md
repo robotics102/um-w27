@@ -10,6 +10,12 @@ nav_order: 2
 Project 0 Activity
 {: .fs-6 .fw-300 }
 
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Instructions
 
 In this activity you'll have a little talk with the user. Complete the following:

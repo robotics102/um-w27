@@ -11,6 +11,16 @@ has_toc: false
 Project 0
 {: .fs-6 .fw-300 }
 
+{: .warning }
+This project is still being revised for the Winter 2027 semester. Some information may be out of date or change before the project is assigned.
+
+
+## Table of contents
+{: .no_toc .text-delta }
+
+1. TOC
+{:toc}
+
 ## Teams
 
 Project 0 will be done individually on your laptop. Feel free to chat with other students, but don't share any specifics. Refer to the syllabus for official guidelines.
