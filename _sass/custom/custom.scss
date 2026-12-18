@@ -21,7 +21,9 @@
 }
 
 // Make main take up whole space.
-.main {
+// Newer theme versions (checked: 0.12.0) set main's margin with `.side-bar + .main`, so this override
+// uses the same selector to keep equal specificity and win (custom styles load last).
+.side-bar + .main {
     @include mq(md) {
       position: relative;
       max-width: $content-width;
