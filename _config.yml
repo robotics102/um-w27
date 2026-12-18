@@ -6,6 +6,11 @@ url: https://robotics102.org
 # The deploy workflow sets the subpath (/um-w27) at build time; leave this empty.
 baseurl: ''
 
+# Docker files for the local preview (see README.md); not part of the website.
+exclude:
+  - Dockerfile
+  - docker-compose.yml
+
 favicon_ico: "/assets/images/icon.png"
 
 search_enabled: false
